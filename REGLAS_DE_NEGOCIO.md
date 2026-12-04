@@ -37,12 +37,12 @@ $$\text{Total a Cobrar} = \text{Cuota Mensual} \times \text{Meses del Contrato}$
 
 Para simular un comportamiento realista con solapamiento natural entre perfiles de socios, la variable objetivo `Tarifa_Estudiante` se construye mediante una función logística (**Regla C**) que combina factores demográficos, promocionales y de hábito de asistencia:
 
-$$z = -1.2 + 2.8 \cdot \mathbb{I}(\text{Age} \le 25) + 1.1 \cdot \mathbb{I}(\text{Contract\_period} \le 6) + 0.9 \cdot \mathbb{I}(\text{Promo\_friends} = 1) + 0.5 \cdot \mathbb{I}(\text{Freq} \ge 2.0) - 0.18(\text{Age} - 24)$$
+$$z = -1.2 + 2.8 \cdot \mathbb{I}(\text{Age} \le 25) + 1.1 \cdot \mathbb{I}(\text{ContractPeriod} \le 6) + 0.9 \cdot \mathbb{I}(\text{PromoFriends} = 1) + 0.5 \cdot \mathbb{I}(\text{Freq} \ge 2.0) - 0.18(\text{Age} - 24)$$
 
 $$P(\text{Estudiante} = 1) = \frac{1}{1 + e^{-z}}$$
 
 ### Criterios de Impulso y Penalización
-* **Umbral de edad joven ($\le 25$ años):** Aporta el mayor incremento positivo ($+2.8$ en log-odds), reflejando el perfil universitario estándar.
+* **Umbral de edad joven ($\le 25$ años):** Aporta el mayor incremento positivo ($+2.8$ en *log-odds*), reflejando el perfil universitario estándar.
 * **Penalización continua por edad:** Cada año por encima de los 24 años reduce el puntaje linealmente ($-0.18$ por año).
 * **Contratos cortos ($\le 6$ meses):** Incrementa la probabilidad ($+1.1$), dado que los estudiantes prefieren compromisos semestrales o mensuales.
 * **Programa de referidos (`Promo_friends = 1`):** Aporta $+0.9$, capturando la dinámica de inscripción grupal entre compañeros.
@@ -57,10 +57,10 @@ Para permitir que la Regresión Logística capture los escalones no lineales de 
 1. `Age` *(continua)*: Edad del socio en años.
 2. `Es_Joven_25` *(binaria)*: `1` si $\text{Age} \le 25$, `0` en caso contrario.
 3. `Contract_period` *(discreta)*: Duración del plan en meses (`1`, `6` o `12`).
-4. `Contrato_Corto` *(binaria)*: `1` si $\text{Contract\_period} \le 6$, `0` en caso contrario.
+4. `Contrato_Corto` *(binaria)*: `1` si $\text{ContractPeriod} \le 6$, `0` en caso contrario.
 5. `Promo_friends` *(binaria)*: `1` si ingresó por referido/promoción, `0` en caso contrario.
 6. `Avg_class_frequency_total` *(continua)*: Promedio de visitas semanales al gimnasio.
-7. `Frecuencia_Alta` *(binaria)*: `1` si $\text{Avg\_class\_frequency\_total} \ge 2.0$, `0` en caso contrario.
+7. `Frecuencia_Alta` *(binaria)*: `1` si $\text{Freq} \ge 2.0$, `0` en caso contrario.
 
 ---
 
@@ -77,5 +77,5 @@ La interfaz gráfica (`gui_gimnasio.py`) incorpora tres capas de control para pr
    * Si la probabilidad estimada cae en el intervalo **$40.0\% \le P(\text{Estudiante}) \le 60.0\%$**, el sistema emite una alerta preventiva:
      > *"Zona límite: solicitar carné estudiantil antes de facturar."*
 3. **Alerta de Extrapolación (Detección de Anomalías):**
-   * Si se ingresan valores fuera del rango habitual observado en el dataset de entrenamiento ($\text{Age} > 45$ o $\text{Frecuencia} > 6.0$), el sistema advierte que la predicción corresponde a una extrapolación estadística:
+   * Si se ingresan valores fuera del rango habitual observado en el dataset de entrenamiento ($\text{Age} > 45$ o $\text{Freq} > 6.0$), el sistema advierte que la predicción corresponde a una extrapolación estadística:
      > *"Dato fuera del rango habitual de entrenamiento (extrapolación)."*

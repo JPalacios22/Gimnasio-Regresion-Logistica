@@ -8,6 +8,7 @@ Proyecto de aprendizaje automático (*Machine Learning*) de extremo a extremo qu
 
 * **[Guía de Instalación y Ejecución (`INSTALACION.md`)](./INSTALACION.md):** Requisitos del entorno, dependencias y orden de ejecución de los scripts.
 * **[Reglas de Negocio y Modelo (`REGLAS_DE_NEGOCIO.md`)](./REGLAS_DE_NEGOCIO.md):** Estructura de precios, descuentos por contrato, formulación matemática de la Regla C, ingeniería de características y controles de riesgo.
+* **[Informe (`INFORME.md`)](./INFORME.md):** Métricas obtenidas por EL modelo entrenado y conclusiones.
 
 ---
 
